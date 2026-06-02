@@ -1,0 +1,33 @@
+@model IEnumerable<AppUser>
+@{ ViewData["Title"] = "Admin Panel"; }
+
+<h2 class="mb-4">Admin Panel</h2>
+<p class="text-muted">Total users: <strong>@Model.Count()</strong></p>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Notes</th>
+        <th>Registered</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var user in Model)
+    {
+        <tr>
+            <td>@user.Id</td>
+            <td>@user.Email</td>
+            <td>
+                <span class="badge @(user.Role == "Admin" ? "bg-danger" : "bg-secondary")">
+                    @user.Role
+                </span>
+            </td>
+            <td>@user.Notes.Count</td>
+            <td>@user.CreatedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm")</td>
+        </tr>
+    }
+    </tbody>
+</table>
